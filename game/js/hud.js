@@ -146,7 +146,7 @@ function drawMinimap(ctx, game, width) {
 function drawContracts(ctx, game, width, height) {
   const x = 14;
   const y = 66;
-  const panelWidth = 300;
+  const panelWidth = 330;
   const panelHeight = 24 + game.sector.contracts.length * 18 + 8;
   ctx.save();
   ctx.fillStyle = 'rgba(5,10,20,0.72)';
@@ -161,7 +161,7 @@ function drawContracts(ctx, game, width, height) {
   game.sector.contracts.forEach((contract, i) => {
     ctx.fillStyle = contract.done ? '#58d68d' : '#cdd8ea';
     const mark = contract.done ? '✓' : '○';
-    ctx.fillText(`${mark} ${truncate(contract.text, 34)}  +${contract.reward} CR`, x + 10, y + 38 + i * 18);
+    ctx.fillText(`${mark} ${truncate(contract.text, 38)}  +${contract.reward} CR`, x + 10, y + 38 + i * 18);
   });
   ctx.restore();
   void width;
@@ -174,14 +174,16 @@ function drawSurveyPrompt(ctx, game, width, height) {
   if (!hint) return;
   ctx.save();
   ctx.fillStyle = 'rgba(5,10,20,0.78)';
-  const textWidth = ctx.measureText(hint).width + 28;
-  ctx.fillRect((width - textWidth) / 2, height - 92, textWidth, 30);
-  ctx.strokeStyle = '#58d68d';
-  ctx.strokeRect((width - textWidth) / 2, height - 92, textWidth, 30);
-  ctx.fillStyle = '#bff5d2';
   ctx.font = 'bold 13px monospace';
+  const textWidth = ctx.measureText(hint).width + 28;
+  // Top centre, under the top bar: the log panel owns the bottom left.
+  const hintY = 62;
+  ctx.fillRect((width - textWidth) / 2, hintY, textWidth, 30);
+  ctx.strokeStyle = '#58d68d';
+  ctx.strokeRect((width - textWidth) / 2, hintY, textWidth, 30);
+  ctx.fillStyle = '#bff5d2';
   ctx.textAlign = 'center';
-  ctx.fillText(hint, width / 2, height - 72);
+  ctx.fillText(hint, width / 2, hintY + 20);
   ctx.restore();
 }
 

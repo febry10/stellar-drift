@@ -96,8 +96,7 @@ export function updateSurvey(scanner, sector, ship, dt, onComplete) {
   if (scanner.progress >= 1) {
     scanner.surveying = null;
     scanner.progress = 0;
-    target.surveyed = true;
-    onComplete(target);
+    onComplete(target); // completeSurvey marks the body surveyed.
     return target;
   }
   return null;

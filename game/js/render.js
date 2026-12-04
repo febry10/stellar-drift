@@ -45,8 +45,8 @@ export function drawWorld(ctx, game, camera, time) {
   }
 
   // Parallax starfield: two layers drifting at different rates.
-  drawStarLayer(ctx, game.starfield.stars, camera, 0.35, time, 0);
-  drawStarLayer(ctx, game.starfield.stars, camera, 0.7, time, 210);
+  drawStarLayer(ctx, game.starfield.stars, camera, 0.35, time);
+  drawStarLayer(ctx, game.starfield.stars, camera, 0.7, time);
 
   drawOrbitRings(ctx, sector, camera);
   drawStar(ctx, sector.star, camera, time);
@@ -59,14 +59,12 @@ export function drawWorld(ctx, game, camera, time) {
   drawNavLine(ctx, game);
 }
 
-function drawStarLayer(ctx, stars, camera, parallax, time, offset) {
+function drawStarLayer(ctx, stars, camera, parallax, time) {
   ctx.save();
   for (const star of stars) {
-    const sx = (((star.x - camera.x * parallax + offset) % 5200) + 5200) % 5200 - camera.x * 0 + (camera.width / 2 - 2600) * 0;
-    // Parallax position: wrap the starfield across the viewport.
-    const px = wrap(star.x * 1 - camera.x * parallax, -50, camera.width + 50);
+    // Parallax position: the layer moves slower than the camera, wrapping across the viewport.
+    const px = wrap(star.x - camera.x * parallax, -50, camera.width + 50);
     const py = wrap(star.y - camera.y * parallax, -50, camera.height + 50);
-    void sx;
     const alpha = 0.55 + 0.45 * Math.sin(time * 1.7 + star.twinkle);
     ctx.globalAlpha = alpha;
     ctx.fillStyle = star.hue;

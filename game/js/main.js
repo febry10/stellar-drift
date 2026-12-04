@@ -77,6 +77,7 @@ function checkContracts() {
 }
 
 function completeSurvey(body) {
+  body.surveyed = true;
   const yields = body.yields;
   game.cargo.fuel += yields.fuel;
   game.cargo.alloys += yields.alloys;
@@ -290,7 +291,11 @@ function applyShotScenario() {
     return;
   }
   if (shotMode === 'survey') {
-    // Parked at a jungle world mid-survey, log already rich.
+    // One real survey already banked, now parked at a jungle world mid-survey.
+    const ocean = sector.bodies.find((b) => b.type === 'Ocean World');
+    ocean.discovered = true;
+    ocean.detail = ocean.blurb;
+    completeSurvey(ocean);
     const planet = sector.bodies.find((b) => b.type === 'Jungle World');
     planet.discovered = true;
     planet.detail = planet.blurb;
@@ -299,14 +304,10 @@ function applyShotScenario() {
     game.ship.vx = 0;
     game.ship.vy = 0;
     game.ship.fuel = 64;
-    game.credits = 118;
-    game.cargo = { fuel: 22, alloys: 14, exotic: 3 };
     game.elapsed = 342;
     fireScan(game.scanner, sector, game.ship, addLog);
-    addLog(`Surveyed Tessell (Ocean World): +14 fuel, +6 alloys, +0 exotic, +10 CR.`, 'find');
-    addLog('Contract complete: Chart 3 sites (scan them) — +25 CR.', 'find');
     game.scanner.surveying = planet;
-    game.scanner.progress = 0.62;
+    game.scanner.progress = 0.55;
     return;
   }
   if (shotMode === 'victory') {
