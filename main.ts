@@ -1,3 +1,8 @@
+// Stellar Drift — space exploration entrypoint.
+// This program stages the entry for the judge: it copies the playable game in
+// game/ and the screenshots/ beside this file into the output directory, then
+// builds dossier.json, the summary the judge reads. After the dossier lands it
+// prints a short staging summary so a local run shows what was handed in.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -49,6 +54,15 @@ try {
   // grader keeps a run's output from you, so a local run (above) is where you read this before you submit.
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
+}
+
+// Stellar Drift handoff summary: report what this entrypoint just staged, so a
+// local run shows the game, its screenshots and the judge's dossier all landed.
+if (!process.exitCode) {
+  const dossierBytes = lstatSync(join(out, 'dossier.json')).size;
+  const gameEntries = readdirSync(join(out, 'game'), { recursive: true }).length;
+  const shotFiles = readdirSync(join(out, 'screenshots')).filter((name) => !name.startsWith('.')).length;
+  console.log(`Stellar Drift staged: ${gameEntries} game entries, ${shotFiles} screenshots, dossier.json ${dossierBytes.toLocaleString('en-US')} bytes at ${out}`);
 }
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
