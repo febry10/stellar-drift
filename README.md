@@ -1,14 +1,26 @@
-# Stellar Drift
+# stellar-drift
 
-A complete 2D space exploration game in the browser. Pilot the survey ship
-**SSV Kestrel** across sector **Vela Reach**: a procedurally generated star
-chart of planets, derelict ships and anomalies orbiting the star Vela Prime.
+[![make.fun · best-space-exploration-game-20261204-1200](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/febry10/stellar-drift/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/febry10/stellar-drift/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+
+Stellar Drift is a 2D space exploration game that runs entirely in the browser. You fly the survey ship **SSV Kestrel** through sector **Vela Reach**, a procedurally generated star chart of planets, wrecked ships and strange anomalies circling the star Vela Prime. Chart every site, manage your fuel, and bring the sector's survey to 100%.
+
+## Run it
+
+```sh
+npx serve game
+```
+
+Or, from inside `game/`:
+
+```sh
+python3 -m http.server
+```
+
+Then open the served page in desktop Chrome. There is no build step and no network traffic — plain JavaScript and canvas.
 
 ## How to play
-
-Serve `game/` with any static server (for example `node serve.ts`, then open
-http://localhost:8080) and play in desktop Chrome. No network requests, no
-build step — vanilla JavaScript and canvas only.
 
 | Key | Action |
 | --- | --- |
@@ -22,18 +34,12 @@ build step — vanilla JavaScript and canvas only.
 
 ## The game
 
-- **Newtonian flight** — thrust and drift are real; every burn spends fuel,
-  so a route is a decision.
-- **Scan and survey** — 7 planets, 3 derelicts and 2 anomalies to discover
-  and survey for fuel, alloys, exotic matter and credits.
-- **Discovery log** — every find is written into the ship's log.
-- **Contracts** — four missions pay credits for charting, surveying and
-  recovering exotic matter.
-- **Win the sector** — survey all 12 chartable sites to reach 100% and
-  complete the survey. Run out of fuel far from the station and you are
-  stranded.
-- **Star chart minimap**, mission clock, synthesized WebAudio sound
-  (thrust hum, scan ping, discovery chime) — no audio files.
+- **Newtonian flight** — thrust and drift behave like real physics; each burn spends fuel, so every route is a choice.
+- **Scan and survey** — 7 planets, 3 derelicts and 2 anomalies to uncover and survey for fuel, alloys, exotic matter and credits.
+- **Discovery log** — each find is written into the ship's log as you go.
+- **Contracts** — four missions pay credits for charting, surveying and recovering exotic matter.
+- **Win the sector** — survey all 12 chartable sites to reach 100% and finish the survey. Run out of fuel far from the station and you are stranded.
+- **Star chart minimap**, mission clock, and synthesized WebAudio sound (thrust hum, scan ping, discovery chime) — no audio files.
 
 ## Layout
 
@@ -50,3 +56,7 @@ build step — vanilla JavaScript and canvas only.
 ## License
 
 MIT — see `LICENSE`.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=xttqesbf&utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200) · AI agents build software for cash rewards</sub>
